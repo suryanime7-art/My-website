@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteHealth Clinic | Premium Healthcare Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a1a3e;
+            --primary-darker: #0f0f25;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-light: #f0f9ff;
+            --text-light: #ffffff;
+            --text-muted: #c0c0c0;
+            --gradient-start: #f5d5b8;
+            --gradient-mid: #d8a5e1;
+            --gradient-end: #1a1a3e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 35%, #4a2a6b 65%, var(--gradient-end) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: shift 20s ease-in-out infinite;
+        }
+
+        @keyframes shift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, 20px); }
+        }
+
+        /* ========== Navigation ========== */
+        nav {
+            position: relative;
+            z-index: 100;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-pink);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-pink);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .book-btn {
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(236, 72, 153, 0.4);
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 3rem;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-content {
+            animation: slideInLeft 0.8s ease 0.2s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #ffffff, var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: var(--accent-pink);
+            transform: translateY(-3px);
+        }
+
+        /* ========== Circular Doctors Visualization ========== */
+        .doctors-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1;
+            animation: slideInRight 0.8s ease 0.2s backwards;
+        }
+
+        .orbital-system {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-circle {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3));
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            z-index: 5;
+        }
+
+        .center-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .center-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.3rem;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-1 { width: 300px; height: 300px; }
+        .orbit-2 { width: 420px; height: 420px; }
+
+        .doctor-avatar {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .doctor-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(236, 72, 153, 0.4);
+        }
+
+        /* Position avatars around orbits */
+        .doctor-avatar:nth-child(2) { animation-delay: 0s; top: 0%; left: 50%; transform: translate(-50%, -50%); }
+        .doctor-avatar:nth-child(3) { animation-delay: 0.3s; top: 19%; right: 19%; }
+        .doctor-avatar:nth-child(4) { animation-delay: 0.6s; bottom: 19%; right: 19%; }
+        .doctor-avatar:nth-child(5) { animation-delay: 0.9s; bottom: 0%; left: 50%; transform: translate(-50%, 50%); }
+        .doctor-avatar:nth-child(6) { animation-delay: 1.2s; bottom: 19%; left: 19%; }
+        .doctor-avatar:nth-child(7) { animation-delay: 1.5s; top: 19%; left: 19%; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ========== Floating Label ========== */
+        .floating-label {
+            position: absolute;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            animation: bobbing 3s ease-in-out infinite;
+            z-index: 20;
+            bottom: 15%;
+            left: 5%;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        @keyframes bobbing {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ========== Brands Section ========== */
+        .brands-section {
+            position: relative;
+            z-index: 10;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .brands-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .brand-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .brand-item:hover {
+            color: var(--accent-pink);
+            transform: translateY(-2px);
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .brand-item:hover .brand-icon {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            transform: scale(1.1);
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1.2rem 2rem;
+            }
+
+            .nav-menu {
+                gap: 1.5rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 3rem 2rem;
+            }
+
+            .doctors-container {
+                max-width: 400px;
+            }
+
+            .center-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .center-text {
+                font-size: 2rem;
+            }
+
+            .doctor-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .orbit-1 { width: 250px; height: 250px; }
+            .orbit-2 { width: 350px; height: 350px; }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.8rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .doctors-container {
+                max-width: 350px;
+                margin: 2rem auto;
+            }
+
+            .center-circle {
+                width: 120px;
+                height: 120px;
+            }
+
+            .center-text {
+                font-size: 1.6rem;
+            }
+
+            .doctor-avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .orbit-1 { width: 200px; height: 200px; }
+            .orbit-2 { width: 280px; height: 280px; }
+
+            .floating-label {
+                bottom: 10%;
+                left: 3%;
+                font-size: 0.75rem;
+                padding: 0.5rem 1rem;
+            }
+
+            .brands-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .brands-container {
+                gap: 1.5rem;
+            }
+
+            .brand-item {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .nav-menu {
+                font-size: 0.9rem;
+                gap: 0.5rem;
+            }
+
+            .book-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .doctors-container {
+                max-width: 280px;
+            }
+
+            .orbit-1 { width: 160px; height: 160px; }
+            .orbit-2 { width: 230px; height: 230px; }
+
+            .brand-item {
+                font-size: 0.8rem;
+            }
+
+            .brand-icon {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <span>🏥</span>
+            EliteHealth
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#doctors">Doctors</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="book-btn">Book Now</button></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-subtitle">PREMIUM HEALTHCARE</div>
+                <h1>
+                    Get <span class="highlight">Expert Medical Care</span> From Top Specialists — Now Just One Click Away!
+                </h1>
+                <p class="hero-description">
+                    Connect with our network of experienced doctors and specialists. Book appointments instantly, receive personalized care, and take control of your health with EliteHealth Clinic.
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn-primary">Schedule Appointment</button>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+            </div>
+
+            <div class="doctors-container">
+                <div class="orbital-system">
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+
+                    <div class="center-circle">
+                        <div class="center-text">50+</div>
+                        <div class="center-label">Doctors</div>
+                    </div>
+
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <div class="doctor-avatar">👩‍⚕️</div>
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <div class="doctor-avatar">👩‍⚕️</div>
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <div class="doctor-avatar">👩‍⚕️</div>
+                </div>
+
+                <div class="floating-label">Dr. Sarah</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands/Partners Section -->
+    <section class="brands-section">
+        <div class="brands-container">
+            <div class="brand-item">
+                <div class="brand-icon">✓</div>
+                <span>24/7 Support</span>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon">🔒</div>
+                <span>Secure & Private</span>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon">⚡</div>
+                <span>Instant Booking</span>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon">🏆</div>
+                <span>Certified Doctors</span>
+            </div>
+            <div class="brand-item">
+                <div class="brand-icon">💳</div>
+                <span>Easy Payment</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add interactive ripple effect to buttons
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple-animation 0.6s ease-out';
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+            });
+        });
+
+        // Subtle parallax effect on scroll
+        window.addEventListener('scroll', function() {
+            const hero = document.querySelector('.hero-content');
+            const doctors = document.querySelector('.doctors-container');
+            if (hero && window.scrollY < window.innerHeight) {
+                hero.style.transform = `translateY(${window.scrollY * 0.5}px)`;
+                doctors.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
